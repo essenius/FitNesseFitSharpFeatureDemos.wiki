@@ -32,8 +32,8 @@ Style|Meaning|comment
 
 Besides formatting, the Wiki also allows the use of internal or external links, images and special widgets to insert a table of contents, dates and the assemblies containing the fixtures, as per the table below.
 
-Style|Meaning
---|--
+Style|Meaning|Comment
+--|--|--
 `.PageName`|Reference to page from root
 `PageName`|Reference to sibling page
 `>PageName`|Reference to child page
