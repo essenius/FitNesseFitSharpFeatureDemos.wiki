@@ -28,7 +28,7 @@ Style|Meaning|comment
 `!style_code(!style_red[code red])`|![Code Red](images/CodeRed.png)|can use other colors as well
 `!style_pass{!style_caps(Pass Caps)}`|![Pass Caps](images/PassCaps.png)|can also use e.g. fail, ignore, error
 
-## Referencning Resources
+## Referencing Resources
 
 Besides formatting, the Wiki also allows the use of internal or external links, images and special widgets to insert a table of contents, dates and the assemblies containing the fixtures, as per the table below.
 
