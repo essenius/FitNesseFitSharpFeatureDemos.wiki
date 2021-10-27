@@ -219,8 +219,9 @@ The final fallback that the Wiki will try is checking if there is a Java environ
 This implies that you can also set variables when starting FitNesse, by using the Java –D option:
 
 ```
-set app=%LOCALAPPDATA%\FitNesse
-java -DMyJavaVariable="My Value" -jar "%app%\fitnesse.jar" -d "%app%"
+java -DMyJavaVariable="My Value" -jar %LOCALAPPDATA%\FitNesse\fitnesse-standalone.jar -d %LOCALAPPDATA%\FitNesse -e 0
+```
+
 After running FitNesse this way, prepend the following line to the VariableDemo page:
 ```
 |My Java Variable         |${MyJavaVariable} |
