@@ -80,7 +80,7 @@ If you do evaluate tests in the scenario and at least one of them fails, then th
 
 Remove the failing line again, and create another scenario table that does a single calculation from one unit to another and returns the result. Then we create a decision table that uses this scenario:
 
-``
+```
 |scenario|Convert table _ _ _ _|input,from,to,result?|
 |$result=|convert|@input|@from|to|@to|
 
