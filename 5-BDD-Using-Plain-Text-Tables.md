@@ -21,6 +21,8 @@ Combine plain text tables with the use of scenario tables (which you can hide in
 
 Each line of the plain text table will be executed as a normal table would. It will try to match scenario tables as well as fixture code, and execute these when a match is found. 
 
+Note that plain text tables are literalized tables, so most wiki markup does not work inside them.
+
 Here is the complete test page including the scenarios that connect the test to the fixtures:
 
 ```
@@ -73,5 +75,7 @@ This works because scenario substitution is done recursively:
 ![Plain Text Table with And](images/PlainTextTableAnd.png)
 
 The advantage that this approach brings you is that you can focus the discussions with the product owner on a Given-When-Then style specification of test cases, and you can worry later about how to exactly implement that in fixture calls. You have introduced another layer of abstraction that allows you to immediately enter the specifications into FitNesse, and show that those specifications are met by simply executing them. 
+
+See also [Plain Text Table](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.FitNesseWiki.MarkupLanguageReference.PlainTextTable) in the FitNesse User Guide.
 
 These were the key Wiki features. Let's recap in the [summary](6-Wiki-Summary)

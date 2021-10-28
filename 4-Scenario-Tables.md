@@ -104,4 +104,6 @@ Suppose we want to create a decision table that only checks whether the Celsius 
 
 ![Scenario Decision Table Given](images/ScenarioDecisionTableGiven.png)
 
+See also the FitNesse [User Guide on Scenario Tables](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.WritingAcceptanceTests.SliM.ScenarioTable)
+
 Scenario tables are important building blocks that can also be used to [enable BDD in Plain Text Tables](5-BDD-Using-Plain-Text-Tables)

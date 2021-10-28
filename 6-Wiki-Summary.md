@@ -6,3 +6,5 @@ Some key things we saw:
 * [Variables and symbols](3-Variables-And-Symbols) allow for removing “magic numbers” from test cases, enabling macro-like functionality, and re-using outcomes of one fixture call as input for another one. 
 * [Scenario tables](4-Scenario-Tables) allow you to reuse repeating patterns of tests 
 * [Plain text tables](5-BDD-Using-Plain-Text-Tables) allow for specification of tests in the popular BDD format. And it is possible to use scenarios as ‘fixture’ for decision tables.
+
+Much more detail is available in the [FitNesse Wiki Guide](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.FitNesseWiki) and the [FitNesse SLIM guide](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.WritingAcceptanceTests.SliM).

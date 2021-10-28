@@ -47,4 +47,6 @@ Style|Meaning|Comment
 `Now: !today (yyyyMMdd hhmm)`|Now: 20211026 2316|note space after !today
 `Yesterday: !today (dd-MMM) -1`|Yesterday: 25-Oct|can only add/subtract full days
 
+For a more extensive overview see the [FitNesse Markup reference](http://fitnesse.org/FitNesse.FullReferenceGuide.UserGuide.FitNesseWiki.MarkupLanguageReference)
+
 Now let's have a closer look at the FitNesse [Wiki structure](2-Wiki-Structure)
