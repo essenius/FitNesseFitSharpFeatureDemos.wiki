@@ -93,11 +93,13 @@ Remove the failing line again, and create another scenario table that does a sin
 
 Suppose we want to create a decision table that only checks whether the Celsius to Fahrenheit conversion works as specified. Using above scenario, we would have to repeat the same values for the parameters `from` and `to` in all rows. To eliminate this duplication, it is possible to specify those parameters in the header, using the `given` keyword:
 
+```
 |decision:convert table|given|from|C|to|F|
 |input                 |result?          |
 |20                    |68               |
 |0                     |32               |
 |100                   |212              |
 |-40                   |-40              |
+```
 
 ![Scenario Decision Table Given](images/ScenarioDecisionTableGiven.png)
