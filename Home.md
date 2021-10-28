@@ -7,3 +7,5 @@ FitNesse is based upon a wiki environment. This means that your test pages are s
 That’s why it is a lot better if we can simply capture the information with the test. That is exactly what you can do in FitNesse: since it ignores everything that is not a test table, you can capture any information that you don’t want to forget about or that you think is useful for future readers and test maintainers to know. You can even take this one step further and use FitNesse to document your system. If you do acceptance test driven development, this makes a lot of sense, since your test cases are the proxy for the requirements – so you have the basis for your requirements documentation already.
 
 This Wiki will go into a bit more detail on the FitNesse Wiki side, which is where designers of automated tests tend to spend most of their time. Most of the FitNesse pages and C# fixture code shown here can be found in the associated [repo](..). It is assumed that you have followed the instructions there to install FitNesse and FitSharp.
+
+Let's start by having a look at what [editing capabilities](1-Editing-Pages) there are.
