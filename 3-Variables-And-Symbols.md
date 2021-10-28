@@ -1,6 +1,6 @@
 FitNesse has two ways to represent an amount of text: variables and symbols. They look similar but there are distinct differences. This section will go through both, explains how to use them and how they are different.
 
-### Variables
+## Variables
 Variables allow you to store values that you want to use multiple times, or to make the test cases easier to read. For example, if you test an HTML page and you want to locate certain element via an XPath query, then it makes sense to store that query into a variable with a meaningful name, so you know what the query represents. Variables only exist when the page is being rendered.
 
 You define a variable on a page using the `!define` command. Below page defines a variable named `CF_Equality` with value `-40`, and shows how to use it in a test: by using the variable name between the curly braces in `${ }`. Names can contain letters, numbers, periods and underscores. Here is an example:
