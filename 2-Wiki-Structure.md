@@ -28,7 +28,7 @@ In the home page screen capture in the previous chapter, you will probably have 
 ```
 There is also a `PageHeader` that you can use – as you may have guessed, this will provide content that shows at the top of every page, just below the logo and menu (which, by the way, are defined in the style sheets, and you normally don’t touch those unless you know exactly what you are doing). It is empty by default.
 
-If you wish, you can create different page headers or page footers for different sections of the page hierarchy. FitNesse will first search the siblings of the current page for a PageHeader or PageFooter, then the siblings of its parent, and so on until it reaches the root. It will use the first one that it finds.
+If you wish, you can create different page headers or page footers for different sections of the page hierarchy. FitNesse will first search the siblings of the current page for a `PageHeader` or `PageFooter`, then the siblings of its parent, and so on until it reaches the root. It will use the first one that it finds.
 
 ## Root Page
 The `Root` Page is a special page in FitNesse. It is not the same thing as the Front Page, but it is the page that all other pages are children of. You can get to it via the URL http://localhost:8080/root. Since all pages are descendants of this page, it is a good place to store configuration data into variables, which you can then use in any page. You can also specify common `!path` declarations here.
@@ -39,7 +39,7 @@ A `Test` page is a page that contains tests. FitNesse will enable a `Test` butto
 
 ![Fibonacci Test](images/ViewFibonacciTest.png)
 
-If you don’t use this naming convention, then you can use the Page Properties to manually configure a page as Test Page. For the FibonacciTest above, select Tools > Properties from the menu, or enter http://localhost:8080/FibonacciTest?properties. Don’t forget to save after changing.
+If you don’t use this naming convention, then you can use the Page Properties to manually configure a page as Test Page. For the `FibonacciTest` above, select Tools > Properties from the menu, or enter http://localhost:8080/FibonacciTest?properties. Don’t forget to save after changing.
 
 ![Page Properties](images/PageProperties.png)
 
@@ -137,96 +137,3 @@ Now we combine the two:
 Notice that TestPage only gets executed once, even though both queries return it:
 
 ![Suite Query Demo 2](images/SuiteQueryDemoCombined.png)
-
-## 6.5	Variables and Symbols
-FitNesse has two ways to represent an amount of text: variables and symbols. They look similar but there are distinct differences. This section will go through both, explains how to use them and how they are different.
-
-### Variables
-Variables allow you to store values that you want to use multiple times, or to make the test cases easier to read. For example, if you test an HTML page and you want to locate certain element via an XPath query, then it makes sense to store that query into a variable with a meaningful name, so you know what the query represents. Variables only exist when the page is being rendered.
-
-You define a variable on a page using the `!define` command. Below page defines a variable named `CF_Equality` with value `-40`, and shows how to use it in a test: by using the variable name between the curly braces in `${ }`. Names can contain letters, numbers, periods and underscores. Here is an example:
-
-```
-!define CF_Equality {-40} 
-
-!|script|TemperatureFixture                          |
-|check  |convert|68 F            |to|C|20            |
-|check  |convert|${CF_Equality} C|to|F|${CF_Equality}|
-```
-
-FitNesse will substitute the variable definitions during the page rendering, so in the test result you will see the substituted values and not the variable names. 
-
-![Define and use variable](images/DefineVariableCFEquality.png)
-
-Variable substitution is done before the test is run, so you cannot use a variable to store the result of a fixture operation. However, you can define a variable via formulas involving other variables. Formulas to be evaluated must be surrounded by ${= =}. 
-Here is an example page:
-```
-!define TemperatureC {20}
-!define TemperatureF {${=${TemperatureC} * 9/5 + 32=}}
-
-!|script|TemperatureFixture                            |
-|check  |convert|${TemperatureF} F|to|C|${TemperatureC}|
-```
-![Calculation With Variable](images/CalculationWithVariable.png)
-
-The evaluation of the formula is done when it is used on the page. So, if you change the value of a variable that is used in a formula, the result will be changed as well.
-Add the following to above test:
-```
-!define TemperatureC {25}
-
-!|script|
-|check  |convert|${TemperatureF} F|to|C|${TemperatureC}|
-```
-That will lead to this result:
-![Calculation With Changed Variable](images/CalculationWithChangedVariable.png)
-
-### Defining variables via the page URL
-You can define or override definitions of variables in the page URL. For example, the figure below shows the result you will see if you run above test with the URL http://localhost:8080/FeatureDemoSuite.TemperatureTest?test&TemperatureC=30. Notice that even though there are definitions for the variable on the page, FitNesse only uses the value that was specified in the URL. 
-![Set Variable Via URL](images/SetVariableViaUrl.png)
-
-This feature is useful to provide FitNesse with configuration data that may differ when running the test on different environment. For example, when testing Web services, you could specify the base URL for your development, integration test, or acceptance test environments. This allows you to run the same test on different environments. The mechanism is especially useful if you kick off FitNesse tests from within automated build and deploy scripts.
-
-### Variable Scope
-As shown in the previous section, when evaluating a variable, FitNesse will first look for a definition in the URL, and then on the page itself. If it cannot find a variable definition there, it will recursively inspect the parents for a definition until it reaches the root page. If it still cannot find the definition, it will check the file [plugins.properties](../blob/master/plugins.properties) in the FitNesse data folder. Notice that this simply defines several variables:
-
-```
-Port=8080
-TEST_SYSTEM=slim
-slim.timeout=35
-# etc.
-```
-
-
-We can create a page FitSharpDemos.VariableDemo to show that:
-```
-|Test System:            |${TEST_SYSTEM}     |
-|Slim timeout:            |${slim.timeout}   |
-|!-FitSharp-! home folder:|${FITSHARP_HOME}  |
-|FitNesse root:           |${FITNESSE_ROOT}  |
-|Command pattern:         |${COMMAND_PATTERN}|
-|Test Runner:             |${TEST_RUNNER}    |
-```
-![Plugins Variable](images/VariableDemo.png)
-
-The final fallback that the Wiki will try is checking if there is a Java environment variable with the name of the variable. For example, user.dir is used in Java to denote the working folder of the application. Prepend the following line to VariableDemo to show this:
-
-```
-|Working folder           |${user.dir}       |
-```
-
-![Working Folder](images/WorkingFolder.png)
-
-This implies that you can also set variables when starting FitNesse, by using the Java –D option:
-
-```
-java -DMyJavaVariable="My Value" -jar %LOCALAPPDATA%\FitNesse\fitnesse-standalone.jar -d %LOCALAPPDATA%\FitNesse -e 0
-```
-
-After running FitNesse this way, prepend the following line to the VariableDemo page:
-```
-|My Java Variable         |${MyJavaVariable} |
-```
-![Java Variable](images/JavaVariable.png)
-
-### Special Variables
-TODO
