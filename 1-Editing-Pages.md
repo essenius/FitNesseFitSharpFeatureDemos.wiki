@@ -5,7 +5,7 @@ You can edit FitNesse pages either by pressing the Edit button on the page, or b
 `To be done: elaborate the options here: help text, tags, Excel, formatting, templates`
 
 ## Formatting
-To make the Wiki pages better readable for humans, FitNesse provides quite a bit of markup. A [FitNesse Cheat Sheet](http://www.fitnesse.org/FitNesse.UserGuide.QuickReferenceGuide) is available on the FitNesse site; Table 6 1 shows a few commonly used formatting commands.To make the Wiki pages better readable for humans, FitNesse provides quite a bit of markup. A FitNesse Cheat Sheet is available on the FitNesse site; the table below shows a few commonly used formatting commands.
+To make the Wiki pages better readable for humans, FitNesse provides quite a bit of markup. A [FitNesse Cheat Sheet](http://www.fitnesse.org/FitNesse.UserGuide.QuickReferenceGuide) is available on the FitNesse site; the table below shows a few commonly used formatting commands.To make the Wiki pages better readable for humans, FitNesse provides quite a bit of markup. A FitNesse Cheat Sheet is available on the FitNesse site; the table below shows a few commonly used formatting commands. It is a bit different from the markdown language that e.g. GitHub uses; that is because FitNesse predates the now common markdown by about 15 years.
 
 Style|Meaning|comment
 --|--|--
@@ -46,3 +46,5 @@ Style|Meaning|Comment
 `!see Page`|Cross-reference to another page. Also used for suite specification (see [TBD]())
 `Now: !today (yyyyMMdd hhmm)`|Now: 20211026 2316|note space after !today
 `Yesterday: !today (dd-MMM) -1`|Yesterday: 25-Oct|can only add/subtract full days
+
+Now let's have a closer look at the FitNesse [Wiki structure](2-Wiki-Structure)

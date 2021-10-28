@@ -137,3 +137,5 @@ Now we combine the two:
 Notice that TestPage only gets executed once, even though both queries return it:
 
 ![Suite Query Demo 2](images/SuiteQueryDemoCombined.png)
+
+The next things that warrant some attention are [variables and symbols](3-Variables-And-Symbols)

@@ -223,3 +223,5 @@ The `TestEnvironment` now also has a `TestCase` page, and it is marked with a `>
 ![Test Case In Test Environment](images/TestCaseInTestEnv.png)
 
 In conclusion, the combination of variables and symbolic links allows you to setup configuration pages for different environments, and use one set of test pages and/or suite pages under all configurations. This means you only need to manage the test suites once, and there is no need to keep changes in sync: FitNesse uses the same tests for all environments. The only difference is that the files have different parents for each of the environments, which results in different values for the configuration variables.
+
+Now let's have a closer look at [Scenario Tables](4-Scenario-Tables)
