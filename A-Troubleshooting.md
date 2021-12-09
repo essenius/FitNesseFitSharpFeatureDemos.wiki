@@ -7,7 +7,7 @@ This can happen when FitNesse was unable to find all the fixtures. This could e.
 Alternatively, FitNesse will not run any tests in a suite if it can’t find one of the class paths in the underlying test pages. So, if you can run an individual test under a suite but cannot run the overall suite, then chances are that there is a test page under the suite somewhere with an invalid class path. 
 
 ## Occasional Timeouts When Running Tests
-If a test runs fine several times but suddenly starts getting timeouts as per the screenshot below, then it is very likely that there is a TCP port conflict. FitNesse and FitSharp communicate either via pipes or via TCP ports. The default is pipes, but if you switch to ports then by a pool of 10 ports in the range of 8085 to 8094 is used, which they cycle through for each consecutive test. If one of the ports is already in use, then this error will occur.
+If a test runs fine several times but suddenly starts getting timeouts as per the screenshot below, then it is very likely that there is a TCP port conflict. FitNesse and FitSharp communicate either via pipes or via TCP ports. The default is pipes, but if you switch to ports then a pool of 10 ports in the range of 8085 to 8094 is used, which are cycled through for each consecutive test. If one of the ports is already in use, then this error will occur.
 
 ![Slim Error Timeout](images/SlimErrorTimeout.png)
 
