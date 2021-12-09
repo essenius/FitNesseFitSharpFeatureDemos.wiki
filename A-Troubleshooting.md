@@ -9,11 +9,11 @@ Alternatively, FitNesse will not run any tests in a suite if it can’t find one
 ## Occasional Timeouts When Running Tests
 If a test runs fine several times but suddenly starts getting timeouts as per the screenshot below, then it is very likely that there is a TCP port conflict. FitNesse and FitSharp communicate either via pipes or via TCP ports. The default is pipes, but if you switch to ports then by a pool of 10 ports in the range of 8085 to 8094 is used, which they cycle through for each consecutive test. If one of the ports is already in use, then this error will occur.
 
-![Slim Error Timeout](SlimErrorTimeout.png)
+![Slim Error Timeout](images/SlimErrorTimeout.png)
 
 If you get this error, check the execution log which port caused the issue. The Command row shows that this is 8092 here. The standard output field reveals the issue: the address is already in use.
 
-![Exeuction Log Slim Error](ExeuctionLogSlimError.png)
+![Execution Log Slim Error](images/ExecutionLogSlimError.png)
 
 To solve this, configure `slim.port` and/or `slim.pool.size` in `plugins.properties` such that this port is not used. This is how to configure SLIM to use ports 8085 to 8091:
 ```
