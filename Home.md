@@ -12,4 +12,4 @@ This Wiki will go into a bit more detail on the FitNesse Wiki side, which is whe
 
 Let's start by having a look at what [editing capabilities](1-Editing-Pages) there are.
 
-[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
+[Acceptance Testing Wiki](../../AcceptanceTesting/wiki)
