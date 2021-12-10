@@ -11,3 +11,5 @@ That’s why it is a lot better if we can simply capture the information with th
 This Wiki will go into a bit more detail on the FitNesse Wiki side, which is where designers of automated tests tend to spend most of their time. Most of the FitNesse pages and C# fixture code shown here can be found in the associated [repo](..). It is assumed that you have followed the instructions there to install FitNesse and FitSharp.
 
 Let's start by having a look at what [editing capabilities](1-Editing-Pages) there are.
+
+[Acceptance Testing Wiki](https://github.com/essenius/AcceptanceTesting/wiki)
